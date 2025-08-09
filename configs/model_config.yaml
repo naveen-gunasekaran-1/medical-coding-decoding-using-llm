@@ -1,0 +1,51 @@
+# ICD-10 LLM Model Configuration
+
+# Model architecture
+model_name: "microsoft/DialoGPT-medium"
+tokenizer_name: "microsoft/DialoGPT-medium"
+max_length: 512
+num_classes: 100
+
+# Training parameters
+learning_rate: 5.0e-5
+batch_size: 8
+num_epochs: 10
+warmup_steps: 100
+weight_decay: 0.01
+gradient_accumulation_steps: 4
+
+# LoRA/QLoRA parameters
+use_lora: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.1
+target_modules:
+  - "q_proj"
+  - "v_proj"
+  - "k_proj"
+  - "o_proj"
+
+# Quantization parameters
+use_4bit: true
+bnb_4bit_compute_dtype: "float16"
+bnb_4bit_quant_type: "nf4"
+bnb_4bit_use_double_quant: true
+
+# Data parameters
+train_split: 0.8
+val_split: 0.1
+test_split: 0.1
+random_seed: 42
+
+# Output and logging
+output_dir: "models"
+save_steps: 500
+eval_steps: 500
+logging_steps: 100
+save_total_limit: 3
+
+# Evaluation parameters
+eval_strategy: "steps"
+metric_for_best_model: "eval_loss"
+greater_is_better: false
+load_best_model_at_end: true 
